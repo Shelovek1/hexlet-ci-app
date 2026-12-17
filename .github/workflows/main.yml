@@ -12,6 +12,7 @@ permissions:
 
 env:
   CHECK_LABEL: training
+  MISE_DISABLE_TOOLS: jactionlint
 
 jobs:
   lint:
@@ -33,8 +34,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
-        with:
-          install_args: node pnpm
       - run: mise run setup
       - name: Run tests
         run: mise run test
